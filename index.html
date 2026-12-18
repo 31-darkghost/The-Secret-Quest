@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SECRET QUEST</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">
+            <span class="logo-icon">🕵️</span>
+            <div>
+                <h1>THE SECRET QUEST</h1>
+                <p>Une enquête pas comme les autres...</p>
+            </div>
+        </div>
+        <div class="top-status"><span class="status-dot"></span> DOSSIER CONFIDENTIEL</div>
+    </header>
+
+    <main>
+        <!-- PAGE D'ACCUEIL -->
+        <section id="home" class="screen active">
+            <span class="home-decoration decoration-one">⭐</span>
+            <span class="home-decoration decoration-two">🔎</span>
+            <span class="home-decoration decoration-three">✨</span>
+            <div class="home-card">
+                <div class="file-stamp">TOP SECRET</div>
+                <p class="eyebrow">BUREAU DES ENQUÊTES TRÈS SÉRIEUSES</p>
+                <div class="home-bears">
+                    <div class="bear-home">
+                        <img src="images/ours-suspects.webp" alt="Inspecteur Brown">
+                        <span>INSPECTEUR BROWN</span>
+                    </div>
+                    <div class="bear-home">
+                        <img src="images/ours-confus.webp" alt="Agent Biscuit">
+                        <span>AGENT BISCUIT</span>
+                    </div>
+                </div>
+                <h2>THE SECRET <span>QUEST</span></h2>
+                <p class="home-description">Une personne mystérieuse est recherchée. Nos deux détectives ont besoin de votre aide pour résoudre sept dossiers et découvrir son identité.</p>
+                <div class="home-warning">⚠️ Attention : cette enquête peut provoquer des fous rires et quelques doutes sur les compétences de nos détectives.</div>
+                <button id="startBtn" class="main-button">Commencer l'enquête <span>➜</span></button>
+                <p class="home-footer">7 dossiers • Quelques indices • Une surprise à découvrir</p>
+            </div>
+        </section>
+
+        <!-- PAGE DU QUIZ -->
+        <section id="game" class="screen">
+            <div class="game-heading">
+                <div>
+                    <p class="eyebrow">BUREAU DES ENQUÊTES</p>
+                    <h2 id="stageHeading">Le dossier de lecture 📚</h2>
+                    <p id="stageSubtitle">Une première piste vient d'être découverte.</p>
+                </div>
+                <div class="stage-counter">
+                    <span id="stageNumber">DOSSIER 01</span>
+                    <strong id="progressText">1 / 7</strong>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+            </div>
+
+            <div class="game-layout">
+                <aside id="brownBearSide" class="bear-card">
+                    <span class="bear-label">CHEF DE L'ENQUÊTE</span>
+                    <img src="images/ours-suspects.webp" alt="Inspecteur Brown">
+                    <h3>Brown</h3>
+                    <p id="brownMessage">Je prends cette affaire très au sérieux.</p>
+                </aside>
+
+                <article class="clue-card">
+                    <div class="card-top"><span>DOSSIER D'ENQUÊTE</span><span id="clueNumber">N° 001</span></div>
+                    <div class="card-decoration">📌</div>
+                    <h3 id="clueTitle">Le dossier de lecture 📚</h3>
+                    <p id="riddleText" class="riddle-text">Quel genre de livre notre suspecte préfère-t-elle ?</p>
+                    <div id="answerOptions" class="answer-options"></div>
+                    <p id="feedback" class="feedback" aria-live="polite"></p>
+                    <button id="checkBtn" class="main-button check-button">Valider ma réponse ✓</button>
+                    <button id="hintBtn" class="hint-button">🔎 Demander un indice</button>
+                    <div id="successArea" class="success-area hidden">
+                        <div class="success-icon">🎉</div>
+                        <h3>Bonne réponse !</h3>
+                        <p id="successMessage"></p>
+                        <button id="nextBtn" class="main-button">Dossier suivant ➜</button>
+                    </div>
+                </article>
+
+                <aside id="biscuitBearSide" class="bear-card biscuit-card">
+                    <span class="bear-label">ASSISTANT (À PEU PRÈS) UTILE</span>
+                    <img src="images/ours-suspects.webp" alt="Agent Biscuit">
+                    <h3>Biscuit</h3>
+                    <p id="biscuitMessage">Je surveille la situation. De loin.</p>
+                </aside>
+            </div>
+        </section>
+
+        <!-- PAGE INDICE PERSONNEL : TOUJOURS SÉPARÉE -->
+        <section id="clueScreen" class="screen">
+            <div class="personal-clue-card">
+                <span class="clue-top-secret">INFORMATION CONFIDENTIELLE</span>
+                <div class="clue-big-icon">🧩</div>
+                <p class="eyebrow">UNE NOUVELLE PISTE...</p>
+                <h2>Un indice sur la personne recherchée</h2>
+                <div class="personal-clue-paper">
+                    <p id="personalClueText"></p>
+                </div>
+                <p id="clueBearMessage" class="closing-quote">Nos détectives ont encore beaucoup de choses à découvrir...</p>
+                <button id="continueClueBtn" class="main-button">Continuer l'enquête ➜</button>
+            </div>
+        </section>
+
+        <!-- RÉVÉLATION FINALE -->
+        <section id="finalScreen" class="screen">
+            <div class="final-card">
+                <div class="final-confetti">🎉 ✨ 🎊 ⭐ 🎉</div>
+                <p class="eyebrow">DOSSIER CLASSÉ</p>
+                <h2>ENQUÊTE TERMINÉE !</h2>
+                <div class="final-bears">
+                    <img src="images/ours-victoire.webp" alt="Les détectives célèbrent leur victoire">
+                </div>
+                <div class="reveal-box">
+                    <p class="reveal-small">IDENTITÉ DE LA PERSONNE RECHERCHÉE</p>
+                    <h3>La personne qui vous a préparé cette surprise. ❤️</h3>
+                </div>
+                <p class="final-message">Brown et Biscuit ont enfin réussi à résoudre l'affaire... enfin, avec votre aide !</p>
+                <button id="birthdayBtn" class="main-button birthday-transition-button">Découvrir ma surprise 🎁</button>
+            </div>
+        </section>
+
+        <!-- NOUVELLE PAGE ANNIVERSAIRE : SANS OURS NI DÉCOR DE DÉTECTIVE -->
+        <section id="birthdayScreen" class="screen">
+            <div class="birthday-page">
+                <div class="birthday-decorations" aria-hidden="true">
+                    <span>🎈</span><span>✨</span><span>🎊</span><span>🎉</span><span>⭐</span><span>🎈</span>
+                </div>
+                <p class="birthday-eyebrow">AUJOURD'HUI, C'EST TON JOUR !</p>
+                <h1 class="birthday-title">JOYEUX <span>ANNIVERSAIRE</span> !</h1>
+                <p class="birthday-subtitle">Une petite surprise rien que pour toi...</p>
+                <p class="gift-instruction">Un cadeau t'attend. À toi de l'ouvrir !</p>
+                <button id="giftBtn" class="gift-button" aria-label="Ouvrir le cadeau">
+                    <span class="gift-bow"></span>
+                    <span class="gift-lid"></span>
+                    <span class="gift-box"></span>
+                </button>
+                <p class="gift-label">Clique sur le cadeau 🎁</p>
+            </div>
+        </section>
+
+        <!-- PAGE SÉPARÉE DE LA LETTRE -->
+        <section id="letterScreen" class="screen">
+            <div class="birthday-letter-page">
+                <article class="birthday-letter-paper">
+
+                    <p class="eyebrow">UN DERNIER PETIT MOT...</p>
+
+                    <h2>À toi, mon amour ❤️</h2>
+
+                    <p>Joyeux anniversaire !!</p>
+
+                    <p>
+                        Je te souhaite une année pleine de réussite, de découvertes et de merveilleux moments.
+                        J'espère que cette nouvelle année t'apportera tout ce dont tu as envie et plein de raisons d'être heureux.
+                    </p>
+
+                    <p>
+                        Si tu es arrivé jusqu'ici, c'est que tu as réussi à résoudre toute l'enquête !
+                        Cette fois-ci, j'ai voulu te préparer une surprise un peu différente de d'habitude :
+                        un jeu juste pour toi, imaginé spécialement pour te faire découvrir quelques petites choses sur moi.
+                        J'espère que cette enquête t'aura fait rire autant que j'ai pris du plaisir à la préparer.
+                    </p>
+
+                    <p>
+                        Dans 10 jours, il ne nous restera exactement que 2 ans avant le grand jour.
+                        J'ai tellement hâte d'y être !! J'avoue que nos rencontres, aussi brèves soient-elles,
+                        me manquent un peu, mais je me fais patienter en repensant à tous ces petits souvenirs.
+                    </p>
+
+                    <p>
+                        Je voudrais aussi te remercier pour ce merveilleux trench que tu m'as offert.
+                        Je le porte tous les jours en pensant à toi. Et chaque fois que je le porte,
+                        j'ai l'impression d'être un peu plus proche de toi, tout en me rappelant cette jolie attention de ta part.
+                    </p>
+
+                    <p class="arabic" dir="rtl" lang="ar">
+                        وأتمنى من أعماق قلبي أن تمرّ عملية خالتي شاشة بسلام، وأن يمنّ الله عليها بالشفاء العاجل وتمام الصحة والعافية.
+                        أسأل الله أن يحفظها لي ولك، وأن يطمئن قلبنا عليها، وأن تراها دائمًا بخير وسعادة.
+                    </p>
+
+                    <p>
+                        J'espère que tu profiteras pleinement de ta journée, que tu seras entouré de belles choses
+                        et que cette nouvelle année sera à la hauteur de tout ce que tu mérites.
+                    </p>
+
+                    <p class="letter-signature">
+                        Tendrement,<br>
+                        celle qui a hâte de devenir ta femme ❤️
+                    </p>
+
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="home-footer">THE SECRET QUEST • Une enquête préparée avec ❤️</footer>
+    <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+    <script src="script.js"></script>
+</body>
+</html>
